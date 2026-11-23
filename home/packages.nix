@@ -18,7 +18,6 @@
     zoom-us
     kicad
     gimp-with-plugins
-    steam
     mission-planner
     libreoffice
     hunspell
@@ -26,6 +25,10 @@
     tigervnc
     cider-2
     obs-studio
+
+    # games
+    steam
+    prismlauncher
 
     # cloud
     nextcloud-talk-desktop
