@@ -20,7 +20,7 @@ in
       lib.types.submodule (
         { config, ... }:
         {
-          rules.auth.lidclosed = lib.mkIf config.fprintAuth {
+          rules.auth.lidclosed = lib.mkIf (config.fprintAuth && config.useDefaultRules) {
             order = config.rules.auth.fprintd.order - 10;
             control = "[success=1 default=ignore]";
             modulePath = pamExec;
