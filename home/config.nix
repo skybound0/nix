@@ -12,7 +12,7 @@ let
     patches = [
       (pkgs.fetchpatch2 {
         url = "https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/545762.patch";
-        hash = "sha256-f1cQGZgwUWOzFPB43v8N3/k/REzJ3t2coH1xA3iRTck=";
+        hash = "sha256-kRV0lPdj6i6zbybc545pcYgPXqjKO30SX9MtSacwU2M=";
       })
     ];
   };
