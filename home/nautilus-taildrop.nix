@@ -30,6 +30,17 @@ let
 
     nativeBuildInputs = [ pkgs.makeWrapper ];
 
+    # only list owned devices on tailnet
+    postPatch = ''
+      substituteInPlace send-via-taildrop.py \
+        --replace-fail \
+          '                if self_ips & set(peer_ips):' \
+          '                suffix = (data.get("MagicDNSSuffix") or "").strip(".")
+                if suffix and not dns.rstrip(".").endswith("." + suffix):
+                    continue
+                if self_ips & set(peer_ips):'
+    '';
+
     installPhase = ''
       runHook preInstall
       install -Dm755 send-via-taildrop.py $out/bin/send-via-taildrop
