@@ -14,10 +14,9 @@
     bambu-studio
     bitwarden-desktop
     parsec-bin
-    inkscape
     zoom-us
     kicad
-    gimp-with-plugins
+
     mission-planner
     libreoffice
     hunspell
@@ -25,6 +24,11 @@
     tigervnc
     cider-2
     obs-studio
+
+    # graphics
+    gimp-with-plugins
+    inkscape
+    darktable
 
     # games
     steam

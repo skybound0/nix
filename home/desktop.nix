@@ -5,7 +5,6 @@
     # rocm build
     pkgsRocm.blender
 
-    darktable
     krita
     kdePackages.kdenlive
   ];
