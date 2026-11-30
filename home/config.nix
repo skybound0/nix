@@ -111,6 +111,7 @@ in
       "org/gnome/shell/extensions/copyous" = {
         open-clipboard-dialog-shortcut = [ "<Super>v" ];
         toggle-incognito-mode-shortcut = [ "<Control><Super>v" ];
+        database-backend = "json";
       };
 
       "org/gnome/desktop/interface" = {
