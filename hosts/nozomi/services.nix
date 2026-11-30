@@ -34,5 +34,29 @@ in
     );
   };
 
-  config.services.fprintd.enable = true;
+  config = {
+    services.fprintd.enable = true;
+
+    # the lock screen often starts a fingerprint verify just as the lid-close suspend begins;
+    # the goodix reader gets reset on resume, killing that verify, and gnome-shell never retries.
+    # restarting fprintd after resume drops the stale session so a fresh one is started.
+    systemd.services.fprintd-resume =
+      let
+        sleepTargets = [
+          "suspend.target"
+          "hibernate.target"
+          "hybrid-sleep.target"
+          "suspend-then-hibernate.target"
+        ];
+      in
+      {
+        description = "Restart fprintd after resume";
+        after = sleepTargets;
+        wantedBy = sleepTargets;
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${config.systemd.package}/bin/systemctl try-restart fprintd.service";
+        };
+      };
+  };
 }
