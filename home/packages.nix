@@ -28,7 +28,7 @@
 
     # games
     steam
-    prismlauncher
+    # prismlauncher
 
     # cloud
     nextcloud-talk-desktop

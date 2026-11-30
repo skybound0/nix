@@ -41,6 +41,10 @@
       url = "file+https://raw.githubusercontent.com/skybound0/nixpkgs/d750adc8418971742153245012afa7df1888e37f/pkgs/by-name/mi/mimick/package.nix";
       flake = false;
     };
+    prismix = {
+      url = "git+https://codeberg.org/OliMoli/prismix?ref=refs/tags/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -57,6 +61,7 @@
       openterface-qt,
       hylki,
       mimick,
+      prismix,
       ...
     }:
     let
@@ -88,6 +93,7 @@
                   ./hosts/${name}/home.nix
                   catppuccin.homeModules.catppuccin
                   zen-browser.homeModules.twilight
+                  prismix.homeModules.default
                 ];
               }
             ];

@@ -8,5 +8,6 @@
     ./nautilus-taildrop.nix
     ./hylki.nix
     ./default-apps.nix
+    ./prismix.nix
   ];
 }
