@@ -6,6 +6,7 @@
     ./nextcloud.nix
     ./packages.nix
     ./pin-login.nix
+    ./reboot-to-windows.nix
     ./secrets.nix
     ./services.nix
     ./ssh.nix
