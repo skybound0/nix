@@ -6,19 +6,7 @@
 }:
 
 let
-  # patched copyous from pr#545762
-  nixpkgs-545762-drv = pkgs.applyPatches {
-    src = pkgs.path;
-    patches = [
-      (pkgs.fetchpatch2 {
-        url = "https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/545762.patch";
-        hash = "sha256-kRV0lPdj6i6zbybc545pcYgPXqjKO30SX9MtSacwU2M=";
-      })
-    ];
-  };
-  nixpkgs-545762 = import nixpkgs-545762-drv { inherit (pkgs.stdenv) system; };
-
-  copyous = nixpkgs-545762.gnomeExtensions.copyous;
+  copyous = pkgs.gnomeExtensions.copyous;
 in
 {
   options.my.desktop.wallpaper = lib.mkOption {
