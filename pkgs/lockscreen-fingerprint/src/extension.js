@@ -4,6 +4,7 @@ import GLib from 'gi://GLib';
 import {Extension, InjectionManager} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {UnlockDialog} from 'resource:///org/gnome/shell/ui/unlockDialog.js';
+import {AuthMenuButtonIndicator} from 'resource:///org/gnome/shell/gdm/authMenuButton.js';
 
 const MODIFIER_KEYS = new Set([
     Clutter.KEY_Shift_L,
@@ -64,7 +65,13 @@ export default class LockscreenFingerprintExtension extends Extension {
             });
         });
 
+        // shell 51 adds an "unlock with fingerprint" indicator in the bottom-left;
+        // the "(or place finger on reader)" hint under the password box is enough.
+        this._injections.overrideMethod(AuthMenuButtonIndicator.prototype, '_canBeVisible',
+            () => () => false);
+
         const dialog = Main.screenShield?._dialog;
+        dialog?._authIndicatorButton?.updateVisibility();
         if (dialog instanceof UnlockDialog)
             dialog.open();
     }
@@ -74,6 +81,7 @@ export default class LockscreenFingerprintExtension extends Extension {
         this._injections = null;
 
         const dialog = Main.screenShield?._dialog;
+        dialog?._authIndicatorButton?.updateVisibility();
         if (dialog?._lsfpRearmId) {
             GLib.source_remove(dialog._lsfpRearmId);
             dialog._lsfpRearmId = 0;
