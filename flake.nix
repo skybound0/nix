@@ -106,6 +106,15 @@
         autodesk-fusion = final.callPackage ./pkgs/autodesk-fusion/package.nix { };
         lockscreen-fingerprint = final.callPackage ./pkgs/lockscreen-fingerprint/package.nix { };
         # nixpkgs only has unblank v40 for shell v<=49, need to replace after it is updated
+        # obsidian 1.15.1 crashes on electron 45
+        obsidian = prev.obsidian.overrideAttrs (old: {
+          preInstall = (old.preInstall or "") + ''
+            asar extract resources/obsidian.asar obsidian-src
+            substituteInPlace obsidian-src/main.js \
+              --replace-fail "C=d.origin" "C=d?.origin"
+            asar pack obsidian-src resources/obsidian.asar
+          '';
+        });
         gnomeExtensions = prev.gnomeExtensions // {
           unblank = prev.gnomeExtensions.unblank.overrideAttrs (_: {
             version = "41";
