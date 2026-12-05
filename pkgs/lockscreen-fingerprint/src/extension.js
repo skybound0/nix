@@ -24,6 +24,28 @@ function armBehindClock(dialog) {
         dialog.grab_key_focus();
 }
 
+const FADE_OUT_SCALE = 0.3;
+
+function fadeIndicator(dialog, progress) {
+    const indicator = dialog._authIndicatorButton;
+    if (!indicator)
+        return;
+
+    indicator._lsfpDialog = dialog;
+    indicator.reactive = false;
+
+    if (!indicator._targetVisibility)
+        return;
+
+    const scale = FADE_OUT_SCALE + (1 - FADE_OUT_SCALE) * (1 - progress);
+    indicator.remove_transition('opacity');
+    indicator.set({
+        opacity: 255 * (1 - progress),
+        scale_x: scale,
+        scale_y: scale,
+    });
+}
+
 export default class LockscreenFingerprintExtension extends Extension {
     enable() {
         this._injections = new InjectionManager();
@@ -65,15 +87,27 @@ export default class LockscreenFingerprintExtension extends Extension {
             });
         });
 
-        // shell 51 adds an "unlock with fingerprint" indicator in the bottom-left;
-        // the "(or place finger on reader)" hint under the password box is enough.
-        this._injections.overrideMethod(AuthMenuButtonIndicator.prototype, '_canBeVisible',
-            () => () => false);
+        // shell 51's bottom-left "unlock with fingerprint" indicator normally fades in with the
+        // password page; flip it so it shows on the clock page and fades out with the password
+        // page, where the "(or place finger on reader)" hint under the entry already covers it.
+        this._injections.overrideMethod(UnlockDialog.prototype, '_setTransitionProgress', orig => function (progress) {
+            orig.call(this, progress);
+            fadeIndicator(this, progress);
+        });
+
+        // adding an item eases the indicator to full opacity; keep it hidden on the password page
+        this._injections.overrideMethod(AuthMenuButtonIndicator.prototype, 'updateVisibility', orig => function (...args) {
+            orig.apply(this, args);
+            const dialog = this._lsfpDialog;
+            if (dialog && this._targetVisibility && dialog._adjustment.value > 0)
+                fadeIndicator(dialog, dialog._adjustment.value);
+        });
 
         const dialog = Main.screenShield?._dialog;
-        dialog?._authIndicatorButton?.updateVisibility();
-        if (dialog instanceof UnlockDialog)
+        if (dialog instanceof UnlockDialog) {
             dialog.open();
+            dialog._setTransitionProgress(dialog._adjustment.value);
+        }
     }
 
     disable() {
@@ -81,7 +115,11 @@ export default class LockscreenFingerprintExtension extends Extension {
         this._injections = null;
 
         const dialog = Main.screenShield?._dialog;
-        dialog?._authIndicatorButton?.updateVisibility();
+        if (dialog?._authIndicatorButton) {
+            delete dialog._authIndicatorButton._lsfpDialog;
+            dialog._authIndicatorButton.reactive = true;
+            dialog._setTransitionProgress(dialog._adjustment.value);
+        }
         if (dialog?._lsfpRearmId) {
             GLib.source_remove(dialog._lsfpRearmId);
             dialog._lsfpRearmId = 0;
