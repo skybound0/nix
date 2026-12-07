@@ -14,10 +14,10 @@
     };
   };
   systemd.user.timers.nextcloud-autosync = {
-    Unit.Description = "Run Nextcloud Autosync every 10min";
+    Unit.Description = "Run Nextcloud Autosync every 5min";
     Timer = {
-      OnBootSec = "5min";
-      OnUnitActiveSec = "10min";
+      OnBootSec = "2min";
+      OnUnitActiveSec = "5min";
     };
     Install.WantedBy = [ "timers.target" ];
   };
