@@ -226,6 +226,7 @@
     enable = true;
     enableDefaultConfig = false;
     includes = [ "/run/agenix/ssh-config" ];
+    settings."mizuho nozomi hikari".ForwardAgent = true;
   };
 
   # vscode-fhs store fix for ssh
