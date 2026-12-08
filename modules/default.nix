@@ -9,6 +9,7 @@
     ./reboot-to-windows.nix
     ./secrets.nix
     ./services.nix
+    ./ssh-inhibit.nix
     ./ssh.nix
     ./system.nix
   ];
