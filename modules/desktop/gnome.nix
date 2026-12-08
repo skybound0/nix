@@ -24,6 +24,7 @@
   catppuccin = {
     enable = true;
     autoEnable = true;
+    plymouth.enable = false;
   };
 
   # for nautlus-python for hylki
