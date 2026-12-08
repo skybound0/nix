@@ -7,6 +7,7 @@
     ./gnome.nix
     ./nix-build-inhibit.nix
     ./plymouth.nix
+    ./ptouch.nix
     ./services.nix
   ];
 
