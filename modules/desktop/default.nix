@@ -5,6 +5,7 @@
     ./audio.nix
     ./boot.nix
     ./gnome.nix
+    ./plymouth.nix
     ./services.nix
   ];
 
