@@ -45,6 +45,10 @@
       url = "git+https://codeberg.org/OliMoli/prismix?ref=refs/tags/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mikuboot = {
+      url = "gitlab:evysgarden/mikuboot";
+      inputs.nixpkgs.follows = ""; # only useful for the package output
+    };
   };
 
   outputs =
@@ -62,6 +66,7 @@
       hylki,
       mimick,
       prismix,
+      mikuboot,
       ...
     }:
     let
@@ -85,6 +90,7 @@
               lanzaboote.nixosModules.lanzaboote
               catppuccin.nixosModules.catppuccin
               openterface-qt.nixosModules.openterface
+              mikuboot.nixosModules.default
               {
                 home-manager.useGlobalPkgs = true;
                 home-manager.useUserPackages = true;
