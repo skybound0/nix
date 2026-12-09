@@ -1,14 +1,12 @@
 { pkgs, ... }:
 
 {
-  environment.systemPackages = [ pkgs.ptouch-print ];
-
-  services.udev.packages = [
-    (pkgs.runCommand "ptouch-print-udev-rules" { } ''
-      install -Dm644 ${pkgs.ptouch-print.src}/udev/20-usb-ptouch-permissions.rules \
-        $out/lib/udev/rules.d/20-usb-ptouch-permissions.rules
-    '')
+  environment.systemPackages = [
+    pkgs.ptouch-cli
+    pkgs.ptouch-gui
   ];
+
+  services.udev.packages = [ pkgs.ptouch-cli ];
 
   services.printing.drivers = [ pkgs.ptouch-driver ];
 

@@ -49,6 +49,10 @@
       url = "gitlab:evysgarden/mikuboot";
       inputs.nixpkgs.follows = ""; # only useful for the package output
     };
+    ptouch-rs = {
+      url = "github:vowstar/ptouch-rs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -67,6 +71,7 @@
       mimick,
       prismix,
       mikuboot,
+      ptouch-rs,
       ...
     }:
     let
@@ -109,6 +114,7 @@
       overlays.default = final: prev: {
         mimick = final.callPackage mimick { };
         hylki = hylki.packages.${final.stdenv.hostPlatform.system}.default;
+        inherit (ptouch-rs.overlays.default final prev) ptouch-cli ptouch-gui;
         autodesk-fusion = final.callPackage ./pkgs/autodesk-fusion/package.nix { };
         lockscreen-fingerprint = final.callPackage ./pkgs/lockscreen-fingerprint/package.nix { };
         # nixpkgs only has unblank v40 for shell v<=49, need to replace after it is updated

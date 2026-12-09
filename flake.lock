@@ -78,6 +78,21 @@
         "type": "github"
       }
     },
+    "crane_2": {
+      "locked": {
+        "lastModified": 1789760033,
+        "narHash": "sha256-jtT4yxZpR8seYnlCMMWSSPlFN92zO6ICuZ8pJrmi86k=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "73b980519cefc727a5f6cc8e5c0947a2f9be6edd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "devshell": {
       "inputs": {
         "nixpkgs": [
@@ -471,6 +486,27 @@
         "url": "https://codeberg.org/OliMoli/prismix"
       }
     },
+    "ptouch-rs": {
+      "inputs": {
+        "crane": "crane_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795423951,
+        "narHash": "sha256-5E5/73OYP4fV2WGYcCCtPqmNTRA7p200KosxYfpNVVI=",
+        "owner": "vowstar",
+        "repo": "ptouch-rs",
+        "rev": "3fbbaa118cbbf289fb3d596480d125ff735d13de",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vowstar",
+        "repo": "ptouch-rs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -485,6 +521,7 @@
         "nixpkgs": "nixpkgs_2",
         "openterface-qt": "openterface-qt",
         "prismix": "prismix",
+        "ptouch-rs": "ptouch-rs",
         "zen-browser": "zen-browser"
       }
     },
