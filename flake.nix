@@ -117,6 +117,16 @@
         inherit (ptouch-rs.overlays.default final prev) ptouch-cli ptouch-gui;
         autodesk-fusion = final.callPackage ./pkgs/autodesk-fusion/package.nix { };
         lockscreen-fingerprint = final.callPackage ./pkgs/lockscreen-fingerprint/package.nix { };
+        gnome-shell = prev.gnome-shell.overrideAttrs (old: {
+          postPatch = (old.postPatch or "") + ''
+            substituteInPlace js/gdm/authServicesLegacy.js \
+              --replace-fail "    _connectFingerprintManager() {
+                    if (!this._reauthOnly)
+                        return;
+            " "    _connectFingerprintManager() {
+            "
+          '';
+        });
         # nixpkgs only has unblank v40 for shell v<=49, need to replace after it is updated
         # obsidian 1.15.1 crashes on electron 45
         obsidian = prev.obsidian.overrideAttrs (old: {
