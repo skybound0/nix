@@ -77,6 +77,7 @@ in
       nerd-fonts.jetbrains-mono
       # copyous
       vicinaeExtension
+      claude-agent-acp
     ]
     ++ lib.optional config.my.desktop.lockscreenFingerprint pkgs.lockscreen-fingerprint;
 
