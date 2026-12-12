@@ -8,6 +8,7 @@
     ./nix-build-inhibit.nix
     ./plymouth.nix
     ./ptouch.nix
+    ./remote-desktop.nix
     ./services.nix
   ];
 

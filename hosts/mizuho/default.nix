@@ -6,6 +6,7 @@
     ./graphical.nix
     ./networking.nix
     ./nix-server.nix
+    ./remote-desktop.nix
     ../../modules
     ../../modules/desktop
   ];
