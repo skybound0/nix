@@ -91,6 +91,17 @@ in
     programs.zen-browser = {
       enable = true;
       setAsDefaultBrowser = true;
+      nativeMessagingHosts = [
+        (pkgs.writeTextDir "lib/mozilla/native-messaging-hosts/com.vicinae.vicinae.json" (
+          builtins.toJSON {
+            name = "com.vicinae.vicinae";
+            description = "Vicinae Native Messaging Host";
+            path = "${config.programs.vicinae.package}/libexec/vicinae/vicinae-browser-link";
+            type = "stdio";
+            allowed_extensions = [ "firefox@vicinae.com" ];
+          }
+        ))
+      ];
     };
 
     dconf.settings = {
