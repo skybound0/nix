@@ -97,6 +97,7 @@
               openterface-qt.nixosModules.openterface
               mikuboot.nixosModules.default
               {
+                nixpkgs.overlays = [ prismix.overlays.default ];
                 home-manager.useGlobalPkgs = true;
                 home-manager.useUserPackages = true;
                 home-manager.users.skybound.imports = [
@@ -105,6 +106,7 @@
                   catppuccin.homeModules.catppuccin
                   zen-browser.homeModules.twilight
                   prismix.homeModules.default
+                  { nixpkgs.overlays = nixpkgs.lib.mkForce null; }
                 ];
               }
             ];

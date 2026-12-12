@@ -50,11 +50,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796392436,
-        "narHash": "sha256-nsdqvA9bfTGSHRV2ixXHzflDCsug/g5JobtidNYRNg4=",
+        "lastModified": 1796716074,
+        "narHash": "sha256-wGhwTKDAGrrQGbSApViwkp7FnvUweOaAm3gepWjGTUI=",
         "owner": "catppuccin",
         "repo": "nix",
-        "rev": "03f1745409304d845eb408645d815c5469ad9939",
+        "rev": "7a08da8dcaba5ac932ac3365a5dec0be3c594b70",
         "type": "github"
       },
       "original": {
@@ -230,11 +230,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796619730,
-        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
+        "lastModified": 1796790674,
+        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
+        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
         "type": "github"
       },
       "original": {
@@ -245,39 +245,21 @@
     },
     "hylki": {
       "inputs": {
-        "hylki-src": "hylki-src",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796276743,
-        "narHash": "sha256-VbIRamhB961GKuUv/38ncayPpFTgSr/A8zFhUi2gTws=",
+        "lastModified": 1796843479,
+        "narHash": "sha256-GZLWyoz9Zjaru6i1LkHcA//IEbPOByD6GKqlFXlufBQ=",
         "owner": "clementpoiret",
         "repo": "hylki-flake",
-        "rev": "92c859d01fdc786b85a20d353fceb658f5f790be",
+        "rev": "26da3dbd116df739316c76d162f67b98e54327c4",
         "type": "github"
       },
       "original": {
         "owner": "clementpoiret",
         "repo": "hylki-flake",
-        "type": "github"
-      }
-    },
-    "hylki-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795798903,
-        "narHash": "sha256-WKVBWaM1CFG4+OYIt4XBkgXpfEwboJH8D7m2AIsYgvA=",
-        "owner": "hyprlab",
-        "repo": "hylki",
-        "rev": "dd224713b6b94632dbad25d535bf28fdf73b49c6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hyprlab",
-        "ref": "v1.50.1",
-        "repo": "hylki",
         "type": "github"
       }
     },
@@ -343,11 +325,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796585350,
-        "narHash": "sha256-Dk0+iKrFuEIWe8OwbFun2M5pZ5+ddsqcqAa0bO6/alk=",
+        "lastModified": 1796906369,
+        "narHash": "sha256-vEeIESsXzY8A7cbv5ZdZ47ManqEcfrxcX6qUUvoxqQU=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "14eac95b1e36fede3d2c7e4f4c659b2ceb5307c1",
+        "rev": "0837393fc236f9decb96b58db40e637cef852410",
         "type": "github"
       },
       "original": {
@@ -371,11 +353,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796307004,
-        "narHash": "sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw=",
+        "lastModified": 1796878850,
+        "narHash": "sha256-TlmpqH6o1ciXoNPdBIHY8RT2AiH9EOpE5wBr7PCz4eI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9166c1c574e359658c018c4a8a852ded7e553a18",
+        "rev": "aa994752b26810444f71141fd14eb427c0748824",
         "type": "github"
       },
       "original": {
@@ -407,11 +389,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796107272,
-        "narHash": "sha256-ROTIEv0TkqO+sYxVJrK4xLYhnVah6+G/8lcUIO7iX7g=",
+        "lastModified": 1796888435,
+        "narHash": "sha256-hf+gEhxNLUxVYAivVhmrfkmRt5iFdEIYoYurHRfwtwU=",
         "owner": "TechxArtisanStudio",
         "repo": "Openterface_QT",
-        "rev": "5257b72404c84c1ef18cedda30cd37bb71ab6e7c",
+        "rev": "ab9356ee92671ee32a349ad4e428f9f003734ec0",
         "type": "github"
       },
       "original": {
@@ -472,11 +454,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794947305,
-        "narHash": "sha256-aqk/sWlUwWVZJR+r8ua33fNnZWIunECU3sjTBfsPu6w=",
+        "lastModified": 1796844886,
+        "narHash": "sha256-S3+jIBtXUbOpahD+R39Vn78pMmEOf+V1MPh2/3R1Ilk=",
         "ref": "refs/tags/latest",
-        "rev": "4fc91c37b86440be7fd7c91e5dafbc05bb100477",
-        "revCount": 41,
+        "rev": "d37f5942b2afe46587e869a25e311ade8f00d40b",
+        "revCount": 66,
         "type": "git",
         "url": "https://codeberg.org/OliMoli/prismix"
       },
@@ -494,11 +476,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795423951,
-        "narHash": "sha256-5E5/73OYP4fV2WGYcCCtPqmNTRA7p200KosxYfpNVVI=",
+        "lastModified": 1796874409,
+        "narHash": "sha256-kPgIet7jWHs8eQLC0fWy60F8Pbmm3Y5lBzg6O/B0Rd4=",
         "owner": "vowstar",
         "repo": "ptouch-rs",
-        "rev": "3fbbaa118cbbf289fb3d596480d125ff735d13de",
+        "rev": "1bf6223c9eda16eadaf6803a7e6432107b213c6c",
         "type": "github"
       },
       "original": {
@@ -625,11 +607,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796646410,
-        "narHash": "sha256-QhWB7NEePvmSVMjOca6+cJ2uPwyeornal205URIovYI=",
+        "lastModified": 1796990267,
+        "narHash": "sha256-YPPOTs4FocTMPLta/IAMNIKxwPGHg2TJ+ebWK+jJGnA=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "10dbd3781f1b91e97444e0483947843763ca8e39",
+        "rev": "3185a61674133a307b2516f6293dde4d3a91ccd2",
         "type": "github"
       },
       "original": {
