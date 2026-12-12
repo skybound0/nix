@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   imports = [
@@ -10,7 +10,4 @@
   services.ssh-agent.defaultMaximumIdentityLifetime = 28800;
 
   programs.ssh.settings."*".AddKeysToAgent = "yes";
-
-  # terminal password prompt for rbw
-  home.packages = [ pkgs.pinentry-curses ];
 }
