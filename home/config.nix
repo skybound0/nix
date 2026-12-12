@@ -78,6 +78,8 @@ in
       # copyous
       vicinaeExtension
       claude-agent-acp
+      # gui password prompt for rbw
+      pinentry-gnome3
     ]
     ++ lib.optional config.my.desktop.lockscreenFingerprint pkgs.lockscreen-fingerprint;
 

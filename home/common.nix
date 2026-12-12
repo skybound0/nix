@@ -10,6 +10,8 @@
   home.stateVersion = "26.11";
   programs.home-manager.enable = true;
   systemd.user.startServices = "sd-switch";
+  # bitwarden cli
+  programs.rbw.enable = true;
 
   home.packages = with pkgs; [
     github-cli
