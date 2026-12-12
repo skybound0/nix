@@ -123,7 +123,8 @@ in
       "org/gnome/desktop/input-sources".sources = with lib.hm.gvariant; [
         (mkTuple [ "xkb" "us" ])
         (mkTuple [ "ibus" "libpinyin" ])
-        (mkTuple [ "ibus" "mozc-jp" ])
+        # mozc-jp starts in direct (latin) mode; mozc-on starts in hiragana
+        (mkTuple [ "ibus" "mozc-on" ])
       ];
 
       "org/gnome/desktop/calendar".show-weekdate = true;
