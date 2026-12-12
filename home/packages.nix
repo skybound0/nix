@@ -29,6 +29,7 @@
     gimp-with-plugins
     inkscape
     darktable
+    davinci-resolve
 
     # games
     steam
