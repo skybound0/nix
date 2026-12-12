@@ -85,6 +85,7 @@ in
     programs.vicinae = {
       enable = true;
       systemd.enable = true;
+      mutableSettings = true;
     };
 
     programs.zen-browser = {
@@ -191,7 +192,7 @@ in
 
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2" = {
         name = "Vicinae clipboard history";
-        command = "vicinae deeplink vicinae://extensions/vicinae/clipboard/history";
+        command = "vicinae deeplink vicinae://launch/clipboard/history";
         binding = "<Super>v";
       };
     };
