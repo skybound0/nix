@@ -124,7 +124,10 @@
                     if (!this._reauthOnly)
                         return;
             " "    _connectFingerprintManager() {
-            "
+            " \
+              --replace-fail "        this.emit('reset', {softReset: true, reuseEntryText: true});" \
+                "        if (this._userName)
+                        this.emit('reset', {softReset: true, reuseEntryText: true});"
           '';
         });
         # nixpkgs only has unblank v40 for shell v<=49, need to replace after it is updated
