@@ -120,6 +120,12 @@ in
         show-battery-percentage = true;
       };
 
+      "org/gnome/desktop/input-sources".sources = with lib.hm.gvariant; [
+        (mkTuple [ "xkb" "us" ])
+        (mkTuple [ "ibus" "libpinyin" ])
+        (mkTuple [ "ibus" "mozc-jp" ])
+      ];
+
       "org/gnome/desktop/calendar".show-weekdate = true;
       "org/gnome/desktop/datetime".automatic-timezone = true;
       "org/gnome/system/location".enabled = true;
