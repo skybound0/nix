@@ -6,7 +6,8 @@
 }:
 
 let
-  copyous = pkgs.gnomeExtensions.copyous;
+  # copyous = pkgs.gnomeExtensions.copyous;
+  vicinaeExtension = pkgs.gnomeExtensions.vicinae;
 in
 {
   options.my.desktop.wallpaper = lib.mkOption {
@@ -74,11 +75,17 @@ in
 
     home.packages = with pkgs; [
       nerd-fonts.jetbrains-mono
-      copyous
+      # copyous
+      vicinaeExtension
     ]
     ++ lib.optional config.my.desktop.lockscreenFingerprint pkgs.lockscreen-fingerprint;
 
     fonts.fontconfig.enable = true;
+
+    programs.vicinae = {
+      enable = true;
+      systemd.enable = true;
+    };
 
     programs.zen-browser = {
       enable = true;
@@ -89,7 +96,8 @@ in
       "org/gnome/shell" = {
         disable-user-extensions = false;
         enabled-extensions = [
-          copyous.extensionUuid
+          # copyous.extensionUuid
+          vicinaeExtension.extensionUuid
           pkgs.gnomeExtensions.gsconnect.extensionUuid
         ]
         ++ lib.optional config.my.desktop.unblank pkgs.gnomeExtensions.unblank.extensionUuid
@@ -106,13 +114,15 @@ in
         switch-windows-backward = [ "<Shift><Alt>Tab" ];
         switch-applications = lib.hm.gvariant.mkEmptyArray lib.hm.gvariant.type.string;
         switch-applications-backward = lib.hm.gvariant.mkEmptyArray lib.hm.gvariant.type.string;
+        # free <Alt>space for vicinae - nvm
+        # activate-window-menu = lib.hm.gvariant.mkEmptyArray lib.hm.gvariant.type.string;
       };
 
-      "org/gnome/shell/extensions/copyous" = {
-        open-clipboard-dialog-shortcut = [ "<Super>v" ];
-        toggle-incognito-mode-shortcut = [ "<Control><Super>v" ];
-        database-backend = "json";
-      };
+      # "org/gnome/shell/extensions/copyous" = {
+      #   open-clipboard-dialog-shortcut = [ "<Super>v" ];
+      #   toggle-incognito-mode-shortcut = [ "<Control><Super>v" ];
+      #   database-backend = "json";
+      # };
 
       "org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
@@ -160,6 +170,8 @@ in
       "org/gnome/settings-daemon/plugins/media-keys" = {
         custom-keybindings = [
           "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/"
         ];
         www = [ "<Super>w" ];
         home = [ "<Super>e" ];
@@ -169,6 +181,18 @@ in
         name = "Open terminal";
         command = "ghostty";
         binding = "<Super>t";
+      };
+
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {
+        name = "Vicinae";
+        command = "vicinae toggle";
+        binding = "<Super>r";
+      };
+
+      "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2" = {
+        name = "Vicinae clipboard history";
+        command = "vicinae deeplink vicinae://extensions/vicinae/clipboard/history";
+        binding = "<Super>v";
       };
     };
   };
